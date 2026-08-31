@@ -1,3 +1,5 @@
+"""Web and REST API views for the News Application."""
+
 import requests
 
 from django.contrib import messages
