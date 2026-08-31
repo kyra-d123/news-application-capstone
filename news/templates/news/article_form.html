@@ -1,0 +1,62 @@
+{% extends "news/base.html" %}
+
+
+{% block title %}
+    Create Article | News Application
+{% endblock %}
+
+
+{% block content %}
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <h1 class="mb-4">
+                {% if editing %}
+                    Edit Article
+                {% else %}
+                    Create Article
+                {% endif %}
+            </h1>
+
+            <div class="alert alert-info">
+                Your article will be submitted to an editor for approval
+                before it is published.
+            </div>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                >
+                    {% if editing %}
+                        Save Changes
+                    {% else %}
+                        Submit Article
+                    {% endif %}
+                </button>
+
+                <a
+                    href="{% url 'home' %}"
+                    class="btn btn-secondary"
+                >
+                <a
+                    href="{% if editing %}{% url 'my_articles' %}{% else %}{% url 'home' %}{% endif %}"
+                    class="btn btn-secondary"
+                >
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+{% endblock %}

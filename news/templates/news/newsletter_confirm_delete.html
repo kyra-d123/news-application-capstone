@@ -1,0 +1,51 @@
+{% extends "news/base.html" %}
+
+
+{% block title %}
+    Delete Newsletter | News Application
+{% endblock %}
+
+
+{% block content %}
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <h1>Delete Newsletter</h1>
+
+            <div class="alert alert-danger mt-4">
+
+                Are you sure you want to delete:
+
+                <strong>
+                    {{ newsletter.title }}
+                </strong>?
+
+            </div>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="btn btn-danger"
+                >
+                    Yes, Delete
+                </button>
+
+                <a
+                    href="{% url 'newsletter_list' %}"
+                    class="btn btn-secondary"
+                >
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+{% endblock %}

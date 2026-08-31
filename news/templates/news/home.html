@@ -1,0 +1,84 @@
+{% extends "news/base.html" %}
+
+
+{% block title %}
+    Home | News Application
+{% endblock %}
+
+
+{% block content %}
+
+    <div class="mb-4">
+
+        <h1>Latest News</h1>
+
+        <p class="text-muted">
+            Browse the latest approved articles.
+        </p>
+
+    </div>
+
+
+    {% if articles %}
+
+        <div class="row">
+
+            {% for article in articles %}
+
+                <div class="col-md-6 mb-4">
+
+                    <div class="card h-100">
+
+                        <div class="card-body">
+
+                            <h3 class="card-title">
+                                {{ article.title }}
+                            </h3>
+
+                            <p class="text-muted">
+                                By {{ article.author.username }}
+                            </p>
+
+                            {% if article.publisher %}
+
+                                <p>
+                                    Publisher:
+                                    {{ article.publisher.name }}
+                                </p>
+
+                            {% else %}
+
+                                <p>
+                                    Independent article
+                                </p>
+
+                            {% endif %}
+
+                            <p>
+                                {{ article.content|truncatewords:40 }}
+                            </p>
+
+                            <small class="text-muted">
+                                Published:
+                                {{ article.created_at }}
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="alert alert-secondary">
+            No approved articles are available yet.
+        </div>
+
+    {% endif %}
+
+{% endblock %}
