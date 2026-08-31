@@ -1,3 +1,5 @@
+"""Forms for user registration, articles, subscriptions, and newsletters."""
+
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 
